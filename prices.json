@@ -1,0 +1,43 @@
+{
+ "v": 1,
+ "confirmed": true,
+ "updated": "2026-12-05",
+ "kg": {
+  "pierna": 89,
+  "alitas": 99,
+  "pechuga": 129,
+  "entero": 69,
+  "surtida": 85,
+  "huacal": 55,
+  "retazo": 45,
+  "hueso": 25,
+  "patas": 39,
+  "molleja": 69,
+  "cabeza": 25,
+  "higado": 49
+ },
+ "zones": [
+  "Centro de Texcoco",
+  "San Lorenzo",
+  "San Mateo",
+  "Las Américas",
+  "Lázaro Cárdenas",
+  "Leyes de Reforma",
+  "Wenceslao Victoria",
+  "La Conchita",
+  "Santa Cruz de Abajo",
+  "Santa Cruz de Arriba",
+  "Montecillo",
+  "Chapingo",
+  "Huexotla",
+  "Coatlinchán",
+  "Tulantongo",
+  "Tocuila",
+  "La Purificación",
+  "San Bernardino",
+  "Santiago Cuautlalpan",
+  "San Joaquín Coapango",
+  "Lomas de San Esteban",
+  "Lomas de Cristo"
+ ]
+}

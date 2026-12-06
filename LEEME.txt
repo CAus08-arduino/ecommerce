@@ -1,0 +1,25 @@
+CHICKIFRESH - PAGINA LISTA PARA SUBIR A NETLIFY
+
+ARCHIVOS (deben quedar juntos en la misma carpeta)
+- index.html   La tienda completa. Ya trae tu WhatsApp: 52 56 6721 9028.
+- prices.json  Precios por kilo y colonias de entrega. AQUI cambias los precios.
+- clients.json No se usa en Netlify (dejalo como esta).
+
+COMO SUBIRLA
+Netlify: entra a https://app.netlify.com/drop y arrastra la carpeta completa.
+(Si ya la subiste, entra a tu sitio > Deploys y arrastra la carpeta nueva.)
+
+COMO CAMBIAR PRECIOS Y COLONIAS
+Abre prices.json con el Bloc de notas, cambia los numeros y guarda.
+Ejemplo:  "pechuga": 129   ->   "pechuga": 135
+Las colonias estan en la lista "zones". Despues vuelve a arrastrar la carpeta.
+
+TARJETA DE SELLOS (importante)
+La tarjeta de sellos NO vive en Netlify: vive en tu pagina de claude.ai
+  https://claude.ai/artifact/ALxag2Jsky45fMXq2ZmaMU
+- El QR y el boton "Empezar mis sellos" de esta pagina abren esa pagina.
+- Alla la clienta se registra, tu activas su tarjeta (boton "Clientas") y sumas sellos.
+- Por eso necesitas entrar a esa pagina con tu cuenta para administrar clientas.
+
+LO QUE NO FUNCIONA EN NETLIFY
+- Los botones "Editar precios" y "Clientas" (solo existen dentro de claude.ai).
