@@ -1530,7 +1530,7 @@ header.sm .logo .mascot{height:34px}
     $("adForm").onsubmit=async e=>{
       e.preventDefault();const k=$("adKey").value.trim();$("adMsg").textContent="Comprobando…";
       try{const j=await sheet({a:"list",key:k});try{localStorage.setItem(ADMIN_LS,k)}catch(_){}
-        CLIENTS=j.clients||[];snap();$("clientsBtn").hidden=false;history.replaceState(null,"","#");routeNow();renderClients();openClients()}
+        CLIENTS=j.clients||[];snap();$("clientsBtn").hidden=false;$("ownerBtn").hidden=false;history.replaceState(null,"","#");routeNow();renderClients();openClients()}
       catch(err){$("adMsg").textContent=String(err.message)==="key"?"Clave incorrecta.":"No pude conectar con la hoja. Intenta otra vez."}
     };
     setTimeout(()=>{const i=$("adKey");i&&i.focus()},50);
@@ -1672,8 +1672,16 @@ header.sm .logo .mascot{height:34px}
     }
     refreshAll();
   }
+  const PLS="chickifresh_precios";
   Promise.race([fetch("prices.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),1800))])
-    .then(applyPrices);
+    .then(base=>{
+      let cached=null;if(SHEET_URL){try{cached=JSON.parse(localStorage.getItem(PLS)||"null")}catch(e){}}
+      applyPrices(cached||base);
+      if(!SHEET_URL)return;
+      sheet({a:"prices"},true).then(j=>{
+        if(j&&j.prices&&typeof j.prices==="object"){applyPrices(j.prices);try{localStorage.setItem(PLS,JSON.stringify(j.prices))}catch(e){}}
+      }).catch(()=>{});
+    });
 
   const ownerBtn=$("ownerBtn"),pDlg=$("pDlg"),pScrim=$("pScrim");let artifactApi=null;
   const pv=id=>parseFloat(String($(id).value).replace(",","."));
@@ -1698,14 +1706,19 @@ header.sm .logo .mascot{height:34px}
     const json=JSON.stringify(cfg,null,1);
     $("pSave").disabled=true;$("pMsg").textContent="Guardando…";
     try{
-      if(!artifactApi)throw {code:"no_api"};
-      await artifactApi.publish({"prices.json":{content:json,contentType:"application/json"}});
+      if(SHEET_URL&&adminKey()){
+        try{await sheet({a:"prices_set",key:adminKey(),prices:cfg})}catch(e){throw {code:String(e&&e.message)==="key"?"bad_key":"sheet"}}
+        try{localStorage.setItem(PLS,JSON.stringify(cfg))}catch(e){}
+      }else{
+        if(!artifactApi)throw {code:"no_api"};
+        await artifactApi.publish({"prices.json":{content:json,contentType:"application/json"}});
+      }
       applyPrices(cfg);closePrices();toast("Precios guardados. Tus clientas ya los ven.");
     }catch(err){
       const code=err&&err.code;
       if(code==="conflict"){$("pMsg").textContent="Se publicó otra versión. La página se está actualizando; vuelve a intentarlo.";return}
       $("pSave").disabled=false;
-      $("pMsg").textContent=code==="rate_limited"?"Guardaste muy seguido. Espera un momento e intenta otra vez.":"No pude guardar desde la página. Copia estos precios y mándaselos a Claude para publicarlos.";
+      $("pMsg").textContent=code==="bad_key"?"Tu clave ya no coincide con la de la hoja. Entra otra vez desde #admin.":code==="rate_limited"?"Guardaste muy seguido. Espera un momento e intenta otra vez.":"No pude guardar desde la página. Copia estos precios y mándaselos a Claude para publicarlos.";
       $("pJson").value=json;$("pFallback").hidden=false;
     }
   });
@@ -1717,7 +1730,7 @@ header.sm .logo .mascot{height:34px}
         if(u&&await u.isOwner()){artifactApi=await c.use("artifact");ownerBtn.hidden=false;$("clientsBtn").hidden=false}
       }catch(e){}
     };go();
-    if(SHEET_URL&&adminKey())$("clientsBtn").hidden=false;})();
+    if(SHEET_URL&&adminKey()){$("clientsBtn").hidden=false;ownerBtn.hidden=false}})();
   $("waList").href=waURL("Hola ChickiFresh, quiero recibir el precio del día y las ofertas por WhatsApp.");
 
   let tt;function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)}
