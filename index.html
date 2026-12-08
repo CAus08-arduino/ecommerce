@@ -1459,7 +1459,8 @@ header.sm .logo .mascot{height:34px}
       '<p class="count">Tu código: <b>'+my.id+'</b></p>'+
       '<button class="btn btn-main" type="button" id="cvRefresh">Ya me activaron, actualizar</button>'+
       '<a class="btn btn-wa" href="'+waURL(regMsg(my.id,my.name))+'" target="_blank" rel="noopener">Avisar otra vez por WhatsApp</a>'+
-      '<p class="tip">Si ya enviaste el mensaje, solo espera a que te contestemos. Tu tarjeta se guarda en este celular.</p>';
+      '<p class="tip">Si ya enviaste el mensaje, solo espera a que te contestemos. Tu tarjeta se guarda en este celular.</p>'+
+      (window.__sheetErr?'<p class="tip">Detalle técnico (para ChickiFresh): '+esc(window.__sheetErr)+'</p>':'');
   }
   function viewCard(id){
     const c=CLIENTS.find(x=>x.id.toUpperCase()===id);
@@ -1496,7 +1497,7 @@ header.sm .logo .mascot{height:34px}
         for(let i=0;i<3;i++){
           const id=makeId();
           try{await sheet({a:"reg",id,name});CLIENTS.push({id,name,wa:"",sellos:0,premios:0,creada:new Date().toISOString().slice(0,10)});saveMy({id,name});toast("¡Listo, "+name.split(" ")[0]+"! Tu tarjeta está activa");viewStart();return}
-          catch(err){if(String(err.message)!=="dup")break}
+          catch(err){window.__sheetErr=(err&&err.name==="AbortError")?"tardó demasiado":String((err&&err.message)||err);if(String(err.message)!=="dup")break}
         }
         btn.disabled=false;btn.textContent="Quiero mi tarjeta";legacy();
       })();
