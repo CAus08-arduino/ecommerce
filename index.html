@@ -95,7 +95,7 @@ nav a:hover{color:var(--ink)}
 .readout{margin-top:1rem;background:#2A160B;color:var(--yellow);border-radius:14px;padding:1rem 1.2rem;display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
 .readout .num{font:700 clamp(2.5rem,6vw,3.4rem)/1 var(--f-mono);font-variant-numeric:tabular-nums}
 .readout .unit{font:700 .9rem/1 var(--f-mono);color:#F7E8D8}
-.scale-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.9rem}
+.scale-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-top:.9rem}
 .scale-meta div{font-size:.76rem;color:var(--muted)}
 .scale-meta b{display:block;font:700 .92rem/1.3 var(--f-mono);color:var(--ink);font-variant-numeric:tabular-nums}
 .hero .wrap>*{min-width:0}
@@ -182,7 +182,7 @@ legend small{font-weight:500;color:var(--muted)}
 .btn-wa{background:var(--wa);color:#fff}
 .btn-wa:hover{filter:brightness(1.06)}
 .btn-wa svg{width:20px;height:20px;flex:none}
-.cart-float{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;box-shadow:0 12px 28px -10px rgba(0,0,0,.45);padding:.6rem .7rem .6rem 1.15rem;gap:.7rem}
+.cart-float{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;box-shadow:0 12px 28px -10px rgba(0,0,0,.45);padding:.6rem .7rem .6rem 1.15rem;gap:.7rem}
 .cart-float .cf-total{font:700 .95rem/1 var(--f-mono);font-variant-numeric:tabular-nums;opacity:.9}
 .cart-float .cart-count{background:var(--orange-ink);color:var(--orange)}
 .cart-float.bump{animation:bump .35s ease}
@@ -490,9 +490,10 @@ h2{font-size:clamp(1.7rem,4.2vw,2.6rem)}
 /* Barra flotante en píldora */
 header{background:transparent;border:0;padding-top:10px;top:calc(env(safe-area-inset-top,0px));pointer-events:none}
 header .bar{pointer-events:auto;max-width:min(1180px,calc(100% - 28px));height:62px;background:var(--bg);border:2px solid var(--bd);border-radius:999px;box-shadow:4px 4px 0 var(--sh);padding:0 .55rem 0 1.1rem}
-nav a{color:var(--ink);font-weight:700;font-size:.9rem;padding:.35rem .6rem;border-radius:999px;transition:background .2s}
+nav a{color:var(--ink);font-weight:700;font-size:.9rem;white-space:nowrap;padding:.35rem .6rem;border-radius:999px;transition:background .2s}
 nav a:hover{background:var(--yellow);color:#18181B}
-@media (max-width:1020px){nav{display:none}.cart-btn{margin-left:auto}}
+@media (max-width:1280px){nav a{padding:.35rem .4rem;font-size:.84rem}header .bar{padding-left:.8rem}}
+@media (max-width:1180px){nav{display:none}.cart-btn{margin-left:auto}}
 body::before{background:var(--bg)}
 
 /* Marquee */
@@ -657,7 +658,6 @@ header.sm .logo .mascot{height:34px}
       <div class="readout"><span class="num" id="scaleNum">1.034</span><span class="unit">kg · 1 PIEZA</span></div>
       <div class="scale-meta">
         <div>Tara<b>0.000</b></div>
-        <div>Temperatura<b>2.4 °C</b></div>
         <div>Empacado<b id="packTime">hoy</b></div>
       </div>
     </div>
@@ -682,9 +682,9 @@ header.sm .logo .mascot{height:34px}
     </div>
     <div class="pillar">
       <p class="eyebrow">Pollo fresco</p>
-      <div class="big">0–4<small>°C</small></div>
+      <div class="big">24<small>horas</small></div>
       <h3>Del día, nunca congelado</h3>
-      <p>Procesado en las últimas 24 horas y transportado en hieleras a temperatura controlada.</p>
+      <p>Procesado en las últimas 24 horas y entregado el mismo día, nunca congelado.</p>
     </div>
   </div>
 </section>
@@ -742,10 +742,10 @@ header.sm .logo .mascot{height:34px}
     <div class="biz-copy">
       <p class="eyebrow">ChickiFresh Negocios</p>
       <h2>¿Tienes una cocina, restaurante o salón? <span class="biz-hl">Te damos precio especial.</span></h2>
-      <p class="biz-lede">Para cocinas económicas, restaurantes, salones y eventos sociales: un <b>precio más bajo</b> que en la tienda y <b>atención personalizada</b>. Tú nos dices cómo necesitas tu pollo y lo preparamos así.</p>
+      <p class="biz-lede">Para cocinas económicas, restaurantes, salones y eventos sociales: precio de <b>polleras</b> y <b>atención personalizada</b>. Tú nos dices cómo necesitas tu pollo y lo preparamos así.</p>
       <div class="biz-chips"><span>Cocinas económicas</span><span>Restaurantes</span><span>Salones</span><span>Eventos sociales</span></div>
       <div class="biz-cards">
-        <div class="biz-card"><b>Precio más bajo</b><span>Precio especial para negocios y eventos. Te cotizamos según lo que consumes.</span></div>
+        <div class="biz-card"><b>Precio de polleras</b><span>Precio especial para negocios y eventos. Te cotizamos según lo que consumes.</span></div>
         <div class="biz-card"><b>Hecho a tu medida</b><span>Cortes, porciones, empaque y limpieza como los necesites. Por ejemplo: en trozos, en bolsas de 5 kg, sin piel o por tamaño.</span></div>
         <div class="biz-card"><b>Atención personal</b><span>Una persona te atiende por WhatsApp, te confirma el peso exacto y la fecha, y te entrega en tu horario. También pedido fijo diario o semanal.</span></div>
       </div>
@@ -780,8 +780,8 @@ header.sm .logo .mascot{height:34px}
     <ol class="steplist">
       <li><b>Pides por piezas</b><span>Eliges el producto, cuántas piezas quieres, el corte y la hora de entrega.</span><span class="t">tú pides</span></li>
       <li><b>Pesamos tus piezas</b><span>Te mandamos por WhatsApp la foto del ticket con el peso y el total exactos.</span><span class="t">te confirmamos</span></li>
-      <li><b>Confirmas y sale en frío</b><span>Con tu "sí", sale en hielera sellada entre 0 y 4 °C.</span><span class="t">sale en frío</span></li>
-      <li><b>Llega a tu puerta</b><span>Recibe, pésalo en tu casa si quieres, y a cocinar.</span><span class="t">en tu horario</span></li>
+      <li><b>Confirmas y nos dirigimos a tu domicilio</b><span>Con tu "sí" llevamos tu pollo hacia tu domicilio de inmediato.</span><span class="t">Chicki sale volando</span></li>
+      <li><b>Llega a tu puerta</b><span>Recibe, pésalo en tu casa si quieres, y a cocinar.</span><span class="t">garantía de peso exacto y servicio exprés</span></li>
     </ol>
   </div>
 </section>
@@ -894,7 +894,7 @@ header.sm .logo .mascot{height:34px}
       <details open><summary>¿Por qué pido por piezas y no por kilo?</summary><p>Porque cada pieza pesa distinto. Tú nos dices cuántas piezas quieres, las pesamos en báscula verificada y te mandamos por WhatsApp la foto del ticket con el peso y el total exactos antes de salir. Así pagas justo lo que pesan tus piezas, ni un gramo más.</p></details>
       <details><summary>¿Puedo pedir el pollo cortado a mi gusto?</summary><p>Sí. Al elegir un producto se abre un cuadro donde indicas el corte, si lo quieres con o sin piel, la limpieza y cómo lo empacamos. También puedes dejar una nota.</p></details>
       <details><summary>¿Por qué el precio en la página es "estimado"?</summary><p>Lo calculamos con el peso promedio de cada pieza. El total final es el que marca la báscula con tus piezas, y te lo confirmamos por WhatsApp antes de mandarte el pedido.</p></details>
-      <details><summary>¿Tienen precio especial para negocios y eventos?</summary><p>Sí. Para cocinas, restaurantes, salones y eventos sociales damos un precio más bajo que en la tienda y preparamos el pollo como lo necesites. Llena el formulario de "Negocios" y te cotizamos por WhatsApp.</p></details>
+      <details><summary>¿Tienen precio especial para negocios y eventos?</summary><p>Sí. Para cocinas, restaurantes, salones y eventos sociales damos precio de polleras y preparamos el pollo como lo necesites. Llena el formulario de "Negocios" y te cotizamos por WhatsApp.</p></details>
       <details><summary>¿A qué colonias entregan?</summary><p>Entregamos en Texcoco, Estado de México. En el pedido eliges tu colonia o comunidad de la lista. Si la tuya no aparece, elige "Otra colonia" y te confirmamos por WhatsApp si llegamos.</p></details>
       <details><summary>¿Cómo pago?</summary><p>En efectivo al recibir o por transferencia. Si pagas en efectivo, dinos con cuánto pagas para llevarte cambio. Si pagas por transferencia, te mandamos los datos por WhatsApp y nos envías el comprobante. Como el peso puede variar unos gramos, el total final es el del ticket de báscula.</p></details>
       <details><summary>¿Qué tan fresco es el pollo?</summary><p>Se procesa en las últimas 24 horas y nunca se congela. Guárdalo en refrigeración y cocínalo en un máximo de 2 días, o congélalo en porciones.</p></details>
