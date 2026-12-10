@@ -1192,6 +1192,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
 @media (hover:hover) and (pointer:fine){.card:hover .tray img{transform:scale(1.04)}}
 .rv{transition-timing-function:var(--e-out)!important}
 details>summary{transition:color .15s}
+/* Los sellos entran grandes (escala 1.9): que nunca empujen la página de lado */
+.loyal,.pz,.steps,.guar{overflow-x:clip}
+.pol-link{display:inline-flex;align-items:center;min-height:44px}
 /* Contraste AA y tamaños mínimos (revisión Impeccable) */
 .lcard{background:#D62F3D}
 .lcard p,.lcard .lh small,.qr-row span{opacity:1}
@@ -1354,7 +1357,7 @@ addEventListener("DOMContentLoaded",function(){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))return;
   sec.classList.add("anim");var k=0,tm=null;
   new IntersectionObserver(function(es){es.forEach(function(e){
-    if(e.isIntersecting){sec.classList.add("go");if(!tm)tm=setInterval(function(){sl[k].classList.remove("on");k=(k+1)%sl.length;sl[k].classList.add("on")},1600)}
+    if(e.isIntersecting){sec.classList.add("go");if(!tm)tm=setInterval(function(){sl[k].classList.remove("on");k=(k+1)%sl.length;sl[k].classList.add("on")},2600)}
     else if(tm){clearInterval(tm);tm=null}
   })},{threshold:.2}).observe(sec);
 });
