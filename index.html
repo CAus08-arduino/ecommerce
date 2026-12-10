@@ -831,8 +831,7 @@ header.sm .logo .mascot{height:34px}
       </div>
       <p>Cada pedido suma un sello. Al llenar los 10, te regalamos 1 kg de pierna y muslo. Llevamos la cuenta en tu ticket y te avisamos por WhatsApp cuando ganes tu kilo.</p>
       <div class="qr-row">
-        <div class="qr" id="loyalQr" aria-label="Código QR para empezar tus sellos"></div>
-        <div><b>Empieza tus sellos</b><span>Escanea el código y regístrate en 1 minuto. Si ya tienes tarjeta, la ves con tus sellos al momento.</span></div>
+        <div><b>Empieza tus sellos</b><span>Regístrate en 1 minuto. Si ya tienes tarjeta, la ves con tus sellos al momento.</span></div>
       </div>
       <a class="btn" id="startCard" href="#sellos" style="background:var(--yellow);color:#18181B;margin-top:.8rem;width:100%;justify-content:center">Empezar mis sellos</a>
     </div>
@@ -1462,7 +1461,7 @@ addEventListener("DOMContentLoaded",function(){
 <form class="pdlg cdlg" id="cDlg" role="dialog" aria-modal="true" aria-labelledby="cTitle" hidden>
   <div class="pd-head"><h3 id="cTitle">Clientas con tarjeta</h3><button class="x" type="button" id="cClose" aria-label="Cerrar">×</button></div>
   <p class="note">Solo tú ves este panel. Añade a cada clienta, suma un sello por cada pedido y canjea el kilo gratis al décimo.</p>
-  <p class="note" id="cQrNote" style="margin-top:.4rem"><b>Registro por QR:</b> cuando una clienta escanee el QR y se registre, te llegará un mensaje por WhatsApp con un enlace. Tócalo (desde tu cuenta) y confirma para activar su tarjeta; aparecerá aquí.</p>
+  <p class="note" id="cQrNote" style="margin-top:.4rem"><b>Registro en línea:</b> cuando una clienta se registre, te llegará un mensaje por WhatsApp con un enlace. Tócalo (desde tu cuenta) y confirma para activar su tarjeta; aparecerá aquí.</p>
   <p class="note" style="margin-top:.4rem"><b>Privacidad:</b> esta lista se guarda en un archivo que cualquiera con el enlace de la página podría abrir. Por eso conviene guardar solo el nombre de pila y dejar el WhatsApp vacío.</p>
   <div class="addc" style="margin-bottom:.8rem">
     <input id="caLink" type="text" placeholder="Pega aquí el enlace o mensaje que te mandó la clienta" aria-label="Enlace de alta de la clienta" autocomplete="off">
@@ -1494,7 +1493,6 @@ addEventListener("DOMContentLoaded",function(){
 </form>
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 (function(){
   const SKIN={key:"piel",label:"Piel",opts:[{v:"Con piel"},{v:"Sin piel"}]};
@@ -1881,7 +1879,7 @@ addEventListener("DOMContentLoaded",function(){
       $("cJson").value=err.json||JSON.stringify({v:1,clients:CLIENTS},null,1);$("cFallback").hidden=false;}
   });
   $("cCopy")&&($("cCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("cJson").value);toast("Lista copiada")}catch(_){$("cJson").focus();$("cJson").select()}});
-  if(SHEET_URL&&$("cQrNote"))$("cQrNote").innerHTML="<b>Registro automático:</b> cuando una clienta se registra con el QR, aparece aquí sola y también en tu hoja de Google. Si no ves una nueva, cierra y vuelve a abrir este panel.";
+  if(SHEET_URL&&$("cQrNote"))$("cQrNote").innerHTML="<b>Registro automático:</b> cuando una clienta se registra en la página, aparece aquí sola y también en tu hoja de Google. Si no ves una nueva, cierra y vuelve a abrir este panel.";
   async function refreshList(){if(!SHEET_URL||!adminKey())return;try{const j=await sheet({a:"list",key:adminKey()});CLIENTS=j.clients||[];snap();renderClients()}catch(e){}}
   function openClients(){refreshList();$("cDlg").hidden=false;pScrim.hidden=false;document.body.classList.add("lock");renderClients();$("caName").focus()}
   function closeClients(){$("cDlg").hidden=true;pScrim.hidden=true;document.body.classList.remove("lock");$("clientsBtn").focus()}
@@ -2031,9 +2029,6 @@ addEventListener("DOMContentLoaded",function(){
 
   // ===== QR general: lleva a "Empieza tus sellos" (o a la tarjeta, si ya tienes una) =====
   (function renderLoyalQr(){
-    const box=$("loyalQr");if(!box)return;
-    const svg=qrSvg(sellosURL);
-    box.innerHTML=svg||'<a class="qr-fallback" href="#sellos">Empezar mis sellos</a>';
     const my=myCard(),l=$("startCard");if(l&&my)l.textContent="Ver mi tarjeta de sellos";
   })();
   $("checkout").addEventListener("click",()=>{toast("Abriendo WhatsApp…");
