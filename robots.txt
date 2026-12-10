@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /chickifresh-sitio.zip
+
+Sitemap: https://caus08-arduino.github.io/ecommerce/sitemap.xml
